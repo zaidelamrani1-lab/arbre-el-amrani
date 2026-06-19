@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Arbre genealogique - Famille El Amrani</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#faf7f0;color:#243b53;overscroll-behavior:none}
+#app{display:flex;flex-direction:column;height:100%}
+header{background:#243b53;color:#fff;padding:8px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 6px rgba(0,0,0,.15);z-index:30}
+header .ttl{font-weight:700;font-size:15px;margin-right:auto;font-family:Georgia,serif}
+header .ttl small{display:block;font-weight:400;font-size:10px;opacity:.8;font-family:inherit}
+.btn{background:#3f6f8f;color:#fff;border:0;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn.gold{background:#d4af37;color:#3a2e00}
+.btn.ghost{background:rgba(255,255,255,.14)}
+#help{background:#fff7e0;border-bottom:1px solid #e7d9a8;color:#6b5a1e;font-size:12.5px;padding:8px 12px;display:flex;gap:8px;align-items:center}
+#help b{color:#5a4a10}
+#help .x{margin-left:auto;cursor:pointer;font-weight:700;padding:2px 8px}
+#viewport{position:relative;flex:1;overflow:hidden;touch-action:none;background:
+  radial-gradient(circle at 1px 1px,rgba(0,0,0,.04) 1px,transparent 0) 0 0/26px 26px,#faf7f0}
+#canvas{position:absolute;top:0;left:0;transform-origin:0 0}
+#lines{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+.card{position:absolute;border-radius:12px;padding:7px 8px 8px;color:#fff;text-align:center;
+  box-shadow:0 2px 5px rgba(0,0,0,.18);cursor:pointer;overflow:hidden;border:2px solid transparent}
+.card:active{filter:brightness(1.07)}
+.card .nm{font-weight:700;font-size:12.5px;line-height:1.12;word-break:break-word}
+.card .meta{font-size:9.5px;opacity:.95;margin-top:2px}
+.card .sp{font-size:9px;font-style:italic;opacity:.92;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .nt{font-size:8.5px;font-style:italic;opacity:.85;margin-top:2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.g0{background:#5b4636}.g1{background:#1f6f6b}.g2{background:#2f6aa0}
+.g3{background:#3f9d6a}.g4{background:#c98a2b}.g5{background:#7a4f9e}.g6{background:#b0506a}
+.card.spouse{background:#ece7da;color:#3a3a3a;border-color:#cfc6b3}
+.card.spouse .nm{color:#2a2a2a}
+.card.ph{background:#e7e3d9;color:#8a8470;border:2px dashed #c3bba8}
+.card.you{border-color:#d4af37;border-width:3px;box-shadow:0 0 0 3px rgba(212,175,55,.25),0 2px 6px rgba(0,0,0,.2)}
+.card.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,100%{box-shadow:0 2px 5px rgba(0,0,0,.18)}30%{box-shadow:0 0 0 6px rgba(212,175,55,.55)}}
+#fab{position:absolute;right:14px;bottom:16px;z-index:20;display:flex;flex-direction:column;gap:10px}
+.round{width:48px;height:48px;border-radius:50%;border:0;font-size:20px;color:#fff;background:#3f6f8f;
+  box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:pointer}
+.round.add{background:#3f9d6a;font-size:26px}
+#zoom{position:absolute;left:14px;bottom:16px;z-index:20;display:flex;flex-direction:column;gap:8px}
+.zb{width:42px;height:42px;border-radius:10px;border:0;background:#fff;color:#243b53;font-size:20px;font-weight:700;
+  box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer}
+#legend{position:absolute;left:14px;top:10px;z-index:15;background:rgba(255,255,255,.92);border:1px solid #e3dcc8;
+  border-radius:10px;padding:7px 9px;font-size:10.5px;color:#5a6b7b;max-width:46vw}
+#legend b{color:#243b53;font-size:11px}
+#legend .row{display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap}
+.sw{width:13px;height:11px;border-radius:3px;display:inline-block}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:none}
+.backdrop.on{display:block}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-radius:18px 18px 0 0;
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.25);
+  transform:translateY(110%);transition:transform .25s ease;max-height:86vh;overflow:auto}
+#sheet.on{transform:translateY(0)}
+#sheet h3{margin:2px 0 4px;font-size:18px}
+#sheet .sub{color:#6a7787;font-size:12.5px;margin-bottom:10px}
+#sheet label{display:block;font-size:12px;color:#5a6b7b;margin:9px 0 3px;font-weight:600}
+#sheet input,#sheet textarea{width:100%;border:1px solid #cfd6dd;border-radius:9px;padding:10px;font-size:15px;font-family:inherit}
+#sheet textarea{min-height:64px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.actions .btn{flex:1;min-width:120px;text-align:center;padding:12px}
+.btn.green{background:#3f9d6a}.btn.blue{background:#2f6aa0}.btn.grey{background:#8a93a0}
+.btn.red{background:#c0524f}.btn.dark{background:#243b53}
+.detail-row{font-size:14px;margin:5px 0;color:#36475a}.detail-row b{color:#243b53}
+.searchlist{margin-top:8px}
+.sli{padding:11px 8px;border-bottom:1px solid #eee;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.sli:active{background:#f2f6fa}.sli small{color:#8a93a0}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#243b53;color:#fff;
+  padding:10px 16px;border-radius:22px;font-size:13px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center}
+#toast.on{opacity:1}
+.hint{font-size:11.5px;color:#8a93a0;margin-top:6px;line-height:1.4}
+.close{position:absolute;right:12px;top:10px;font-size:22px;color:#8a93a0;cursor:pointer;border:0;background:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="ttl">Arbre genealogique — Famille El Amrani<small id="count"></small></div>
+    <button class="btn ghost" id="bSearch">🔍 Chercher</button>
+    <button class="btn ghost" id="bFit">🌳 Tout voir</button>
+    <button class="btn gold" id="bExport">📤 Envoyer mes ajouts</button>
+    <button class="btn ghost" id="bImport">📥 Importer</button>
+  </header>
+  <div id="help">
+    <span>👋 <b>Touche une personne</b> pour voir/modifier ses infos. <b>« + »</b> en bas pour ajouter quelqu'un. Quand tu as fini, <b>« Envoyer mes ajouts »</b> et renvoie le fichier à Zaid.</span>
+    <span class="x" id="helpX">✕</span>
+  </div>
+  <div id="viewport">
+    <div id="legend"></div>
+    <div id="canvas"><svg id="lines"></svg><div id="nodes"></div></div>
+    <div id="zoom"><button class="zb" id="zin">+</button><button class="zb" id="zout">−</button><button class="zb" id="zme" title="Me centrer">🎯</button></div>
+    <div id="fab"><button class="round add" id="bAdd" title="Ajouter">+</button></div>
+  </div>
+</div>
+<div class="backdrop" id="backdrop"></div>
+<div id="sheet"></div>
+<div id="toast"></div>
+
+<script>
+const DEFAULT_DATA = {
+ "id": "p100",
+ "name": "Mohammed b. Ali b. Mohammed El Amrani",
+ "birth": "",
+ "place": "",
+ "spouse": "",
+ "note": "pere de Hachmi",
+ "you": false,
+ "ph": false,
+ "children": [
+  {
+   "id": "p26",
+   "name": "Hachmi",
+   "birth": "",
+   "place": "",
+   "spouse": "",
+   "note": "grand-pere de Zaid",
+   "you": false,
+   "ph": false,
+   "children": [
+    {
+     "id": "p5",
+     "name": "Zoubeir",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "l'aine",
+     "you": false,
+     "ph": false,
+     "children": [
+      {
+       "id": "p2",
+       "name": "Othman",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p3",
+       "name": "Mariam",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p4",
+       "name": "Taha",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "p9",
+     "name": "Rachid",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": [
+      {
+       "id": "p8",
+       "name": "Hamza",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": [
+        {
+         "id": "p6",
+         "name": "Mehdi",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p7",
+         "name": "Amina",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p13",
+     "name": "Hassan",
+     "birth": "24/02/1957",
+     "place": "Asilah",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": [
+      {
+       "id": "p11",
+       "name": "Salma",
+       "birth": "13/06/1990",
+       "place": "Tanger",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p12",
+       "name": "Zaid",
+       "birth": "27/10/2002",
+       "place": "Tanger",
+       "spouse": "",
+       "note": "",
+       "you": true,
+       "ph": false,
+       "children": []
+      }
+     ],
+     "spouseBox": {
+      "id": "p10",
+      "name": "Badia",
+      "birth": "23/12/1962",
+      "place": "Bni Gourffet",
+      "note": "Fille d'Abdslam (frere de Hachmi) : Hassan et Badia sont cousins germains.",
+      "isSpouse": true
+     }
+    },
+    {
+     "id": "p17",
+     "name": "Said",
+     "birth": "01/05/1959",
+     "place": "Ksar El Kbir",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": [
+      {
+       "id": "p14",
+       "name": "Jad",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p15",
+       "name": "Zineb",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p16",
+       "name": "Sofia",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "p18",
+     "name": "Khadija",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "sans union",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p24",
+     "name": "Abderahman",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "2 unions",
+     "you": false,
+     "ph": false,
+     "children": [
+      {
+       "id": "p19",
+       "name": "Kevin",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "mere : Belgique",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p20",
+       "name": "Jordan",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "mere : Belgique",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p21",
+       "name": "Hachim",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "mere : Maroc",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p22",
+       "name": "Balkis",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "mere : Maroc",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p23",
+       "name": "5e enfant ?",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "a preciser",
+       "you": false,
+       "ph": true,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "p25",
+     "name": "Zakaria",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "sans enfant",
+     "you": false,
+     "ph": false,
+     "children": []
+    }
+   ],
+   "spouseBox": {
+    "id": "p1",
+    "name": "Aicha El Azizi",
+    "birth": "",
+    "place": "",
+    "note": "Parents : Abdsalam El Azizi (pere) & Zohra Ben Sliman (mere, fille de Fatna). Freres/soeurs : Mohamed, El Houssain El Azizi. Demi-freres : Abdelkader, Hssen, Mohammed El Azizi.",
+    "isSpouse": true
+   }
+  },
+  {
+   "id": "p39",
+   "name": "Ali",
+   "birth": "",
+   "place": "",
+   "spouse": "Mina Merroune (1) / Khadija Zekari (2)",
+   "note": "",
+   "you": false,
+   "ph": false,
+   "children": [
+    {
+     "id": "p27",
+     "name": "Mohamed",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Mina",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p28",
+     "name": "Fatima",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Mina",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p29",
+     "name": "Abdslam",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Mina",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p30",
+     "name": "El Ayachi",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Mina",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p33",
+     "name": "Amina",
+     "birth": "",
+     "place": "",
+     "spouse": "Mohamed Bettioui",
+     "note": "mere : Khadija Z.",
+     "you": false,
+     "ph": false,
+     "children": [
+      {
+       "id": "p32",
+       "name": "Hanane",
+       "birth": "",
+       "place": "",
+       "spouse": "Ali",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": [
+        {
+         "id": "p31",
+         "name": "Lina",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p34",
+     "name": "Malika",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Khadija Z.",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p35",
+     "name": "Moustapha",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Khadija Z.",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p36",
+     "name": "Abdelaziz",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Khadija Z.",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p37",
+     "name": "Naima",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Khadija Z.",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p38",
+     "name": "Badia",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Khadija Z.",
+     "you": false,
+     "ph": false,
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "p46",
+   "name": "Abdslam",
+   "birth": "",
+   "place": "",
+   "spouse": "Fatima El Amrani (1) / Fatna El Hajraoui (2)",
+   "note": "",
+   "you": false,
+   "ph": false,
+   "children": [
+    {
+     "id": "p40",
+     "name": "Fatima",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Fatima El Amrani",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p41",
+     "name": "Moustapha",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Fatna",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p42",
+     "name": "Amine",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Fatna",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p43",
+     "name": "Badia",
+     "birth": "23/12/1962",
+     "place": "",
+     "spouse": "",
+     "note": "Fille de Fatna. = ma mere, ep. Hassan (cousins). Voir branche Hassan.",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p44",
+     "name": "Aziza",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Fatna",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p45",
+     "name": "Mohammed",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "mere : Fatna",
+     "you": false,
+     "ph": false,
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "p51",
+   "name": "Fatima",
+   "birth": "",
+   "place": "",
+   "spouse": "Abderahman Meroune",
+   "note": "",
+   "you": false,
+   "ph": false,
+   "children": [
+    {
+     "id": "p47",
+     "name": "Khadija",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p48",
+     "name": "Sou3diya",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p49",
+     "name": "Abdslam",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "1/2 - mere : Safia",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p50",
+     "name": "Mohamed",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "1/2 - mere : Safia",
+     "you": false,
+     "ph": false,
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "p62",
+   "name": "Mohamed",
+   "birth": "",
+   "place": "",
+   "spouse": "Zohra (Chikh Tekal)",
+   "note": "",
+   "you": false,
+   "ph": false,
+   "children": [
+    {
+     "id": "p52",
+     "name": "Mohammed",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p53",
+     "name": "Arbi",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p54",
+     "name": "Aicha",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p59",
+     "name": "Amina",
+     "birth": "",
+     "place": "",
+     "spouse": "El Habti Abdslam",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": [
+      {
+       "id": "p55",
+       "name": "Mohammed",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p56",
+       "name": "Bouchera",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p57",
+       "name": "Hajar",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p58",
+       "name": "Fatima Zohra",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "p60",
+     "name": "Ahmed",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p61",
+     "name": "Abdelaziz",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "p74",
+   "name": "Rahma",
+   "birth": "",
+   "place": "",
+   "spouse": "Mfedal El Mzouri",
+   "note": "",
+   "you": false,
+   "ph": false,
+   "children": [
+    {
+     "id": "p63",
+     "name": "Zohra",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p64",
+     "name": "Sou3diya",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p69",
+     "name": "Safiya",
+     "birth": "",
+     "place": "",
+     "spouse": "Ali Sabibi",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": [
+      {
+       "id": "p65",
+       "name": "Houda",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p66",
+       "name": "Narjis",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p67",
+       "name": "Farah",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p68",
+       "name": "Mohamed Amine",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "p70",
+     "name": "Mohamed",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p71",
+     "name": "Amine",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p72",
+     "name": "Jamal",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p73",
+     "name": "Rachid",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "p82",
+   "name": "Aicha",
+   "birth": "",
+   "place": "",
+   "spouse": "Mohamed El Azizi",
+   "note": "",
+   "you": false,
+   "ph": false,
+   "children": [
+    {
+     "id": "p79",
+     "name": "Safiya",
+     "birth": "",
+     "place": "",
+     "spouse": "Mohamed El Azizi",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": [
+      {
+       "id": "p75",
+       "name": "Mohamed",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p76",
+       "name": "Nawfal",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p77",
+       "name": "Abdslam",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      },
+      {
+       "id": "p78",
+       "name": "Amine",
+       "birth": "",
+       "place": "",
+       "spouse": "",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "p80",
+     "name": "Rahma",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p81",
+     "name": "Fatima",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "sguira",
+     "you": false,
+     "ph": false,
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "p91",
+   "name": "Menana",
+   "birth": "",
+   "place": "",
+   "spouse": "Ali El Harak",
+   "note": "",
+   "you": false,
+   "ph": false,
+   "children": [
+    {
+     "id": "p83",
+     "name": "Mohamed",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p84",
+     "name": "Zohra",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p85",
+     "name": "Abdslam",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p86",
+     "name": "Hassan",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p87",
+     "name": "Mokhtar",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p88",
+     "name": "Malika",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p89",
+     "name": "Abdel Hadi",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    },
+    {
+     "id": "p90",
+     "name": "Aicha",
+     "birth": "",
+     "place": "",
+     "spouse": "",
+     "note": "",
+     "you": false,
+     "ph": false,
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "p92",
+   "name": "Zohra",
+   "birth": "",
+   "place": "",
+   "spouse": "",
+   "note": "details inconnus",
+   "you": false,
+   "ph": false,
+   "children": []
+  },
+  {
+   "id": "p93",
+   "name": "?",
+   "birth": "",
+   "place": "",
+   "spouse": "",
+   "note": "frere/soeur a preciser",
+   "you": false,
+   "ph": true,
+   "children": []
+  },
+  {
+   "id": "p94",
+   "name": "?",
+   "birth": "",
+   "place": "",
+   "spouse": "",
+   "note": "frere/soeur a preciser",
+   "you": false,
+   "ph": true,
+   "children": []
+  },
+  {
+   "id": "p95",
+   "name": "?",
+   "birth": "",
+   "place": "",
+   "spouse": "",
+   "note": "frere/soeur a preciser",
+   "you": false,
+   "ph": true,
+   "children": []
+  },
+  {
+   "id": "p96",
+   "name": "?",
+   "birth": "",
+   "place": "",
+   "spouse": "",
+   "note": "frere/soeur a preciser",
+   "you": false,
+   "ph": true,
+   "children": []
+  },
+  {
+   "id": "p97",
+   "name": "?",
+   "birth": "",
+   "place": "",
+   "spouse": "",
+   "note": "frere/soeur a preciser",
+   "you": false,
+   "ph": true,
+   "children": []
+  },
+  {
+   "id": "p98",
+   "name": "?",
+   "birth": "",
+   "place": "",
+   "spouse": "",
+   "note": "frere/soeur a preciser",
+   "you": false,
+   "ph": true,
+   "children": []
+  }
+ ],
+ "spouseBox": {
+  "id": "p99",
+  "name": "Rahma El Kaissi",
+  "birth": "",
+  "place": "",
+  "note": "Mere de Hachmi. Soeurs : Sou3diya El Kaissi, Fatna El Kaissi. + 1 frere (nom inconnu).",
+  "isSpouse": true
+ }
+};
+const KEY='elamrani_tree_v1';
+let data = loadData();
+function loadData(){ try{const s=localStorage.getItem(KEY); if(s) return JSON.parse(s);}catch(e){} return clone(DEFAULT_DATA); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function save(){ try{localStorage.setItem(KEY, JSON.stringify(data));}catch(e){} }
+
+const NODE_W=152, SB_W=142, GAPC=10, HGAP=18, ROW=126, NODE_H=84, MARGIN=44, TOPOFF=28;
+const NAMES=['Aïeux','Génération 1','Génération 2','Génération 3','Génération 4','Génération 5','Génération 6'];
+
+function unitW(n){ return n.spouseBox ? NODE_W+GAPC+SB_W : NODE_W; }
+function subW(n){
+  const u=unitW(n); const ch=n.children||[];
+  if(!ch.length) return u;
+  let cw=0; ch.forEach((c,i)=>{ cw+=subW(c); if(i) cw+=HGAP; });
+  return Math.max(u,cw);
+}
+function place(n,xLeft,depth){
+  const sw=subW(n), u=unitW(n), center=xLeft+sw/2;
+  n._y=depth*ROW; n._depth=depth; n._w=NODE_W;
+  if(n.spouseBox){ n._x=center-u/2; const sb=n.spouseBox;
+    sb._x=n._x+NODE_W+GAPC; sb._y=n._y; sb._depth=depth; sb._w=SB_W; sb._anchor=sb._x+SB_W/2;
+    n._anchor=center;
+  } else { n._x=center-NODE_W/2; n._anchor=center; }
+  const ch=n.children||[];
+  if(ch.length){
+    let total=0; ch.forEach((c,i)=>{ total+=subW(c); if(i) total+=HGAP; });
+    let cx=center-total/2;
+    ch.forEach(c=>{ place(c,cx,depth+1); cx+=subW(c)+HGAP; });
+  }
+}
+function walk(n,cb,parent){ cb(n,parent,false); if(n.spouseBox) cb(n.spouseBox,n,true); (n.children||[]).forEach(c=>walk(c,cb,n)); }
+function findById(id){ let r=null; walk(data,(n,p,isSb)=>{ if(n.id===id) r={node:n,parent:p,isSb:isSb}; }); return r; }
+function allPersons(){ const a=[]; walk(data,n=>a.push(n)); return a; }
+function maxDepth(){ let m=0; walk(data,n=>{ if(n._depth>m)m=n._depth;}); return m; }
+
+const canvas=document.getElementById('canvas'),svg=document.getElementById('lines'),
+      nodesEl=document.getElementById('nodes'),vp=document.getElementById('viewport');
+let CW,CH;
+function relayout(){ place(data,MARGIN,0); CW=subW(data)+2*MARGIN; CH=(maxDepth()+1)*ROW+TOPOFF+30;
+  canvas.style.width=CW+'px'; canvas.style.height=CH+'px'; svg.setAttribute('width',CW); svg.setAttribute('height',CH);
+  svg.setAttribute('viewBox','0 0 '+CW+' '+CH); }
+
+function L(x1,y1,x2,y2,c,w){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||'#9aa0a6')+'" stroke-width="'+(w||1.6)+'" stroke-linecap="round"/>'; }
+function buildLines(){
+  const parts=[];
+  (function dfs(n){
+    const ch=n.children||[];
+    if(ch.length){
+      const px=n._anchor, py=TOPOFF+n._y+NODE_H, busY=TOPOFF+ch[0]._y-18;
+      parts.push(L(px,py,px,busY));
+      const cs=ch.map(c=>c._x+NODE_W/2);
+      if(ch.length>1) parts.push(L(Math.min.apply(null,cs),busY,Math.max.apply(null,cs),busY));
+      ch.forEach(c=>{ const cx=c._x+NODE_W/2; parts.push(L(cx,busY,cx,TOPOFF+c._y)); dfs(c); });
+    }
+  })(data);
+  walk(data,(n,p,isSb)=>{ if(!isSb && n.spouseBox){ const y=TOPOFF+n._y+NODE_H/2,x1=n._x+NODE_W,x2=n.spouseBox._x;
+    parts.push(L(x1,y,x2,y,'#b08d57',2.2)); parts.push('<circle cx="'+((x1+x2)/2)+'" cy="'+y+'" r="3.6" fill="#b08d57"/>'); } });
+  svg.innerHTML=parts.join('');
+}
+function esc(s){ return (s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+function cardHTML(n,isSb){
+  let cls='card '+(isSb?'spouse ':('g'+Math.min(n._depth,6)+' '))+(n.you?'you ':'')+(n.ph?'ph ':'');
+  let h='<div class="'+cls+'" data-id="'+n.id+'" style="left:'+n._x+'px;top:'+(TOPOFF+n._y)+'px;width:'+n._w+'px">';
+  h+='<div class="nm">'+esc(n.name)+'</div>';
+  let meta=''; if(n.birth) meta='✶ '+esc(n.birth); if(n.place) meta+=(meta?' · ':'')+esc(n.place);
+  if(meta) h+='<div class="meta">'+meta+'</div>';
+  if(n.spouse) h+='<div class="sp">⚭ '+esc(n.spouse)+'</div>';
+  if(n.note) h+='<div class="nt">'+esc(n.note)+'</div>';
+  h+='</div>'; return h;
+}
+function render(){
+  let html=''; walk(data,(n,p,isSb)=>{ html+=cardHTML(n,isSb); }); nodesEl.innerHTML=html; buildLines();
+  document.getElementById('count').textContent=' · '+allPersons().length+' personnes';
+  buildLegend();
+}
+function buildLegend(){
+  const md=maxDepth(); let h='<b>Générations</b>';
+  for(let d=0;d<=md;d++){ h+='<div class="row"><span class="sw g'+Math.min(d,6)+'"></span>'+NAMES[Math.min(d,6)]+'</div>'; }
+  h+='<div class="row"><span class="sw" style="background:#ece7da;border:1px solid #cfc6b3"></span>Conjoint(e)</div>';
+  h+='<div class="row"><span class="sw" style="background:#fff;border:2px solid #d4af37"></span>Zaid</div>';
+  document.getElementById('legend').innerHTML=h;
+}
+
+/* ---------- pan / zoom ---------- */
+let view={x:0,y:0,k:1,moved:false};
+function applyView(){ canvas.style.transform='translate('+view.x+'px,'+view.y+'px) scale('+view.k+')'; }
+const pointers=new Map(); let last=null,startDist=0,startK=1,movedDist=0,downCard=null,wasMulti=false;
+vp.addEventListener('pointerdown',e=>{ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1){ movedDist=0; wasMulti=false; view.moved=false; downCard=e.target.closest('.card'); last={x:e.clientX,y:e.clientY}; }
+  if(pointers.size===2){ wasMulti=true; downCard=null; const p=[...pointers.values()]; startDist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y); startK=view.k; }
+  try{vp.setPointerCapture(e.pointerId);}catch(_){} });
+vp.addEventListener('pointermove',e=>{ if(!pointers.has(e.pointerId))return; pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2){ const p=[...pointers.values()]; const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+    const mid={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2}; const r=vp.getBoundingClientRect();
+    const nk=Math.max(.15,Math.min(2.6,startK*d/startDist)); zoomAt(mid.x-r.left,mid.y-r.top,nk); view.moved=true; downCard=null; return; }
+  if(last){ const dx=e.clientX-last.x,dy=e.clientY-last.y; view.x+=dx; view.y+=dy; last={x:e.clientX,y:e.clientY};
+    movedDist+=Math.abs(dx)+Math.abs(dy); if(movedDist>8){ view.moved=true; downCard=null; } applyView(); } });
+function up(e){ pointers.delete(e.pointerId);
+  if(pointers.size===0){ if(!wasMulti && movedDist<8 && downCard){ openDetail(downCard.getAttribute('data-id')); } last=null; downCard=null; }
+  else { const p=[...pointers.values()][0]; last={x:p.x,y:p.y}; } }
+vp.addEventListener('pointerup',up); vp.addEventListener('pointercancel',up);
+vp.addEventListener('wheel',e=>{ e.preventDefault(); const r=vp.getBoundingClientRect();
+  const nk=Math.max(.15,Math.min(2.4,view.k*(e.deltaY<0?1.12:.89))); zoomAt(e.clientX-r.left,e.clientY-r.top,nk); },{passive:false});
+function zoomAt(cx,cy,nk){ const wx=(cx-view.x)/view.k, wy=(cy-view.y)/view.k; view.k=nk; view.x=cx-wx*nk; view.y=cy-wy*nk; applyView(); }
+function centerOn(node,k){ const r=vp.getBoundingClientRect(); view.k=k||Math.max(view.k,.85);
+  view.x=r.width/2-(node._x+NODE_W/2)*view.k; view.y=r.height/3-(TOPOFF+node._y+NODE_H/2)*view.k; applyView(); }
+function fitAll(){ const r=vp.getBoundingClientRect(); const k=Math.min(r.width/CW,(r.height)/CH)*0.94;
+  view.k=Math.max(.1,k); view.x=(r.width-CW*view.k)/2; view.y=10; applyView(); }
+document.getElementById('zin').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(r.width/2,r.height/2,Math.min(2.4,view.k*1.2));};
+document.getElementById('zout').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(r.width/2,r.height/2,Math.max(.15,view.k*.83));};
+document.getElementById('zme').onclick=()=>{const y=allPersons().find(p=>p.you); if(y){centerOn(y,1);flash(y.id);}};
+document.getElementById('bFit').onclick=fitAll;
+
+/* ---------- sheet / detail / forms ---------- */
+const sheet=document.getElementById('sheet'),backdrop=document.getElementById('backdrop');
+function openSheet(html){ sheet.innerHTML='<button class="close" onclick="closeSheet()">✕</button>'+html; sheet.classList.add('on'); backdrop.classList.add('on'); }
+function closeSheet(){ sheet.classList.remove('on'); backdrop.classList.remove('on'); }
+backdrop.onclick=closeSheet;
+function flash(id){ const el=nodesEl.querySelector('.card[data-id="'+id+'"]'); if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1300);} }
+function toast(t){ const x=document.getElementById('toast'); x.textContent=t; x.classList.add('on'); setTimeout(()=>x.classList.remove('on'),2200); }
+
+function openDetail(id){ const f=findById(id); if(!f)return; const n=f.node;
+  let h='<h3>'+esc(n.name)+'</h3>';
+  const rel=NAMES[Math.min(n._depth,6)]+(f.isSb?' · conjoint(e)':'');
+  h+='<div class="sub">'+rel+'</div>';
+  if(n.birth) h+='<div class="detail-row"><b>Naissance :</b> '+esc(n.birth)+'</div>';
+  if(n.place) h+='<div class="detail-row"><b>Lieu :</b> '+esc(n.place)+'</div>';
+  if(n.spouse) h+='<div class="detail-row"><b>Conjoint(e) :</b> '+esc(n.spouse)+'</div>';
+  if(n.note) h+='<div class="detail-row"><b>Notes :</b> '+esc(n.note)+'</div>';
+  h+='<div class="actions">';
+  if(!f.isSb){ h+='<button class="btn green" onclick="formAddChild(\''+id+'\')">+ Enfant</button>';
+    if(!n.spouseBox) h+='<button class="btn blue" onclick="formAddSpouse(\''+id+'\')">+ Conjoint(e)</button>'; }
+  h+='<button class="btn grey" onclick="formEdit(\''+id+'\')">✎ Modifier</button>';
+  if(f.parent) h+='<button class="btn red" onclick="askDelete(\''+id+'\')">🗑 Supprimer</button>';
+  h+='</div>'; openSheet(h);
+}
+function field(lbl,id,val,ph){ return '<label>'+lbl+'</label><input id="'+id+'" value="'+esc(val||'')+'" placeholder="'+(ph||'')+'">'; }
+function area(lbl,id,val,ph){ return '<label>'+lbl+'</label><textarea id="'+id+'" placeholder="'+(ph||'')+'">'+esc(val||'')+'</textarea>'; }
+
+function formAddChild(pid){ const p=findById(pid).node;
+  openSheet('<h3>Ajouter un enfant</h3><div class="sub">de '+esc(p.name)+'</div>'
+   +field('Prénom / nom *','f_name','','ex : Yassine')
+   +field('Naissance','f_birth','','ex : 1995 ou 12/03/1995')
+   +field('Lieu','f_place','','ex : Tanger')
+   +field('Conjoint(e)','f_spouse','','nom du mari / de la femme')
+   +area('Notes','f_note','','ex : mère ..., métier, etc.')
+   +'<div class="actions"><button class="btn green" onclick="doAddChild(\''+pid+'\')">Ajouter</button>'
+   +'<button class="btn grey" onclick="closeSheet()">Annuler</button></div>'
+   +'<div class="hint">Astuce : pour ajouter les enfants de cette personne, ajoute-la d\'abord puis touche-la.</div>');
+  setTimeout(()=>document.getElementById('f_name').focus(),200);
+}
+function getF(){ return {name:val('f_name'),birth:val('f_birth'),place:val('f_place'),spouse:val('f_spouse'),note:val('f_note')}; }
+function val(id){ const e=document.getElementById(id); return e?e.value.trim():''; }
+function newId(){ return 'u'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36); }
+function doAddChild(pid){ const f=getF(); if(!f.name){toast('Le nom est obligatoire');return;}
+  const p=findById(pid).node; p.children=p.children||[]; const nn={id:newId(),name:f.name,birth:f.birth,place:f.place,spouse:f.spouse,note:f.note,children:[]};
+  p.children.push(nn); commit(); closeSheet(); toast('✅ '+f.name+' ajouté(e)'); setTimeout(()=>{const x=findById(nn.id);if(x){centerOn(x.node);flash(nn.id);}},60); }
+
+function formAddSpouse(id){ const n=findById(id).node;
+  openSheet('<h3>Définir le conjoint(e)</h3><div class="sub">de '+esc(n.name)+'</div>'
+   +field('Nom *','s_name','','nom du mari / de la femme')
+   +field('Naissance','s_birth','')+field('Lieu','s_place','')+area('Notes','s_note','')
+   +'<div class="actions"><button class="btn blue" onclick="doAddSpouse(\''+id+'\')">Enregistrer</button>'
+   +'<button class="btn grey" onclick="closeSheet()">Annuler</button></div>');
+  setTimeout(()=>document.getElementById('s_name').focus(),200);
+}
+function doAddSpouse(id){ const nm=val('s_name'); if(!nm){toast('Le nom est obligatoire');return;}
+  const n=findById(id).node; n.spouseBox={id:newId(),name:nm,birth:val('s_birth'),place:val('s_place'),note:val('s_note'),isSpouse:true};
+  commit(); closeSheet(); toast('✅ Conjoint(e) ajouté(e)'); }
+
+function formEdit(id){ const n=findById(id).node;
+  openSheet('<h3>Modifier</h3>'
+   +field('Nom *','e_name',n.name)+field('Naissance','e_birth',n.birth)+field('Lieu','e_place',n.place)
+   + (n.isSpouse?'':field('Conjoint(e)','e_spouse',n.spouse))
+   +area('Notes','e_note',n.note)
+   +'<div class="actions"><button class="btn dark" onclick="doEdit(\''+id+'\')">Enregistrer</button>'
+   +'<button class="btn grey" onclick="closeSheet()">Annuler</button></div>');
+}
+function doEdit(id){ const n=findById(id).node; const nm=val('e_name'); if(!nm){toast('Le nom est obligatoire');return;}
+  n.name=nm; n.birth=val('e_birth'); n.place=val('e_place'); if(!n.isSpouse) n.spouse=val('e_spouse'); n.note=val('e_note');
+  commit(); closeSheet(); toast('✅ Modifié'); }
+
+function askDelete(id){ const n=findById(id).node;
+  openSheet('<h3>Supprimer ?</h3><div class="sub">'+esc(n.name)+(n.children&&n.children.length?' et ses '+n.children.length+' descendant(s) directs':'')+'</div>'
+   +'<div class="actions"><button class="btn red" onclick="doDelete(\''+id+'\')">Oui, supprimer</button>'
+   +'<button class="btn grey" onclick="closeSheet()">Annuler</button></div>'); }
+function doDelete(id){ const f=findById(id); if(!f||!f.parent){toast('Impossible');return;}
+  if(f.isSb){ delete f.parent.spouseBox; } else { f.parent.children=f.parent.children.filter(c=>c.id!==id); }
+  commit(); closeSheet(); toast('Supprimé'); }
+
+/* ---------- global add (pick relation) ---------- */
+document.getElementById('bAdd').onclick=()=>{ openSearch('add'); };
+document.getElementById('bSearch').onclick=()=>{ openSearch('find'); };
+function openSearch(mode){
+  openSheet('<h3>'+(mode==='add'?'Ajouter : à qui rattacher ?':'Rechercher une personne')+'</h3>'
+    +'<div class="sub">'+(mode==='add'?'Choisis la personne déjà connue, puis tu ajoutes son enfant ou son conjoint.':'Tape un nom pour la retrouver.')+'</div>'
+    +'<input id="q" placeholder="Tape un nom..." oninput="renderSearch(\''+mode+'\')"><div class="searchlist" id="slist"></div>');
+  setTimeout(()=>{document.getElementById('q').focus();renderSearch(mode);},150);
+}
+function renderSearch(mode){ const q=(val('q')||'').toLowerCase(); const list=allPersons()
+   .filter(p=>!q||p.name.toLowerCase().indexOf(q)>=0).slice(0,40);
+  document.getElementById('slist').innerHTML=list.map(p=>'<div class="sli" onclick="pick(\''+p.id+'\',\''+mode+'\')"><span>'+esc(p.name)+'</span><small>'+esc(p.birth||p.place||'')+'</small></div>').join('')||'<div class="hint">Aucun résultat.</div>'; }
+function pick(id,mode){ if(mode==='find'){ const x=findById(id); closeSheet(); centerOn(x.node,1); flash(id); return; }
+  const f=findById(id); openDetail(id); }
+
+/* ---------- export / import ---------- */
+document.getElementById('bExport').onclick=()=>{
+  const json=JSON.stringify(data);
+  openSheet('<h3>📤 Envoyer mes ajouts</h3>'
+   +'<div class="sub">1) Télécharge le fichier  2) renvoie-le à Zaid sur WhatsApp. Il le transmet et l\'arbre officiel est mis à jour.</div>'
+   +'<div class="actions"><button class="btn green" id="dl">⬇️ Télécharger le fichier</button>'
+   +'<button class="btn blue" id="cp">📋 Copier le texte</button></div>'
+   +area('Ou copie/colle ce texte :','exp',json)
+   +'<div class="hint">Tes ajouts sont aussi sauvegardés sur ce téléphone : tu peux fermer et revenir plus tard.</div>');
+  document.getElementById('dl').onclick=()=>{ const b=new Blob([json],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='arbre_el_amrani_ajouts.json'; a.click(); toast('Fichier téléchargé'); };
+  document.getElementById('cp').onclick=()=>{ const t=document.getElementById('exp'); t.select();
+    try{navigator.clipboard.writeText(json);}catch(e){document.execCommand('copy');} toast('Texte copié'); };
+};
+document.getElementById('bImport').onclick=()=>{
+  openSheet('<h3>📥 Importer une version</h3><div class="sub">Colle ici le texte d\'un fichier reçu (ou charge le .json).</div>'
+   +'<input type="file" accept=".json,application/json" id="imf" style="margin-bottom:8px">'
+   +area('Texte JSON','impt','')
+   +'<div class="actions"><button class="btn dark" id="doimp">Charger</button>'
+   +'<button class="btn grey" onclick="closeSheet()">Annuler</button></div>'
+   +'<div class="hint">⚠️ Cela remplace l\'arbre affiché par la version importée.</div>');
+  document.getElementById('imf').onchange=e=>{ const fr=new FileReader(); fr.onload=()=>{document.getElementById('impt').value=fr.result;}; fr.readAsText(e.target.files[0]); };
+  document.getElementById('doimp').onclick=()=>{ try{ const d=JSON.parse(val('impt')); if(!d||!d.id)throw 0; data=d; commit(); closeSheet(); fitAll(); toast('✅ Version chargée'); }catch(e){ toast('Texte invalide'); } };
+};
+
+document.getElementById('helpX').onclick=()=>document.getElementById('help').style.display='none';
+
+function commit(){ relayout(); render(); save(); }
+/* init */
+relayout(); render();
+const me=allPersons().find(p=>p.you); if(me){ centerOn(me,1); setTimeout(()=>flash(me.id),300);} else fitAll();
+</script>
+</body>
+</html>
