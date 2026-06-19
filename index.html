@@ -25,6 +25,10 @@ header .ttl small{display:block;font-weight:400;font-size:10px;opacity:.8;font-f
 .card{position:absolute;border-radius:12px;padding:7px 8px 8px;color:#fff;text-align:center;
   box-shadow:0 2px 5px rgba(0,0,0,.18);cursor:pointer;overflow:hidden;border:2px solid transparent}
 .card:active{filter:brightness(1.07)}
+.card .av{width:46px;height:46px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 5px;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.2)}
+.card .av.ini{display:flex;align-items:center;justify-content:center;font-weight:500;font-size:21px;color:#fff}
+.card.spouse .av{border-color:#cfc6b3}
+.card.spouse .av.ini{color:#5a513f;background:#ded7c6}
 .card .nm{font-weight:700;font-size:12.5px;line-height:1.12;word-break:break-word}
 .card .meta{font-size:9.5px;opacity:.95;margin-top:2px}
 .card .sp{font-size:9px;font-style:italic;opacity:.92;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -103,93 +107,559 @@ header .ttl small{display:block;font-weight:400;font-size:10px;opacity:.8;font-f
 
 <script>
 const DEFAULT_DATA = {
- "id": "p100",
- "name": "Mohammed b. Ali b. Mohammed El Amrani",
+ "id": "p104",
+ "name": "Mohammed El Amrani",
  "birth": "",
  "place": "",
  "spouse": "",
- "note": "pere de Hachmi",
+ "note": "arriere-grand-pere de Hachmi (pere d'Ali)",
  "you": false,
  "ph": false,
  "children": [
   {
-   "id": "p26",
-   "name": "Hachmi",
+   "id": "p103",
+   "name": "Ali b. Mohammed El Amrani",
    "birth": "",
    "place": "",
    "spouse": "",
-   "note": "grand-pere de Zaid",
+   "note": "grand-pere de Hachmi",
    "you": false,
    "ph": false,
    "children": [
     {
-     "id": "p5",
-     "name": "Zoubeir",
+     "id": "p100",
+     "name": "Mohammed b. Ali b. Mohammed El Amrani",
      "birth": "",
      "place": "",
      "spouse": "",
-     "note": "l'aine",
+     "note": "pere de Hachmi",
      "you": false,
      "ph": false,
      "children": [
       {
-       "id": "p2",
-       "name": "Othman",
+       "id": "p26",
+       "name": "Hachmi",
        "birth": "",
        "place": "",
        "spouse": "",
-       "note": "",
+       "note": "grand-pere de Zaid",
        "you": false,
        "ph": false,
-       "children": []
+       "children": [
+        {
+         "id": "p5",
+         "name": "Zoubeir",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "l'aine",
+         "you": false,
+         "ph": false,
+         "children": [
+          {
+           "id": "p2",
+           "name": "Othman",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p3",
+           "name": "Mariam",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p4",
+           "name": "Taha",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "p9",
+         "name": "Rachid",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": [
+          {
+           "id": "p8",
+           "name": "Hamza",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": [
+            {
+             "id": "p6",
+             "name": "Mehdi",
+             "birth": "",
+             "place": "",
+             "spouse": "",
+             "note": "",
+             "you": false,
+             "ph": false,
+             "children": []
+            },
+            {
+             "id": "p7",
+             "name": "Amina",
+             "birth": "",
+             "place": "",
+             "spouse": "",
+             "note": "",
+             "you": false,
+             "ph": false,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "p13",
+         "name": "Hassan",
+         "birth": "24/02/1957",
+         "place": "Asilah",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": [
+          {
+           "id": "p11",
+           "name": "Salma",
+           "birth": "13/06/1990",
+           "place": "Tanger",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p12",
+           "name": "Zaid",
+           "birth": "27/10/2002",
+           "place": "Tanger",
+           "spouse": "",
+           "note": "",
+           "you": true,
+           "ph": false,
+           "children": []
+          }
+         ],
+         "spouseBox": {
+          "id": "p10",
+          "name": "Badia",
+          "birth": "23/12/1962",
+          "place": "Bni Gourffet",
+          "note": "Fille d'Abdslam (frere de Hachmi) : Hassan et Badia sont cousins germains.",
+          "isSpouse": true
+         }
+        },
+        {
+         "id": "p17",
+         "name": "Said",
+         "birth": "01/05/1959",
+         "place": "Ksar El Kbir",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": [
+          {
+           "id": "p14",
+           "name": "Jad",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p15",
+           "name": "Zineb",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p16",
+           "name": "Sofia",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "p18",
+         "name": "Khadija",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "sans union",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p24",
+         "name": "Abderahman",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "2 unions",
+         "you": false,
+         "ph": false,
+         "children": [
+          {
+           "id": "p19",
+           "name": "Kevin",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "mere : Belgique",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p20",
+           "name": "Jordan",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "mere : Belgique",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p21",
+           "name": "Hachim",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "mere : Maroc",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p22",
+           "name": "Balkis",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "mere : Maroc",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p23",
+           "name": "5e enfant ?",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "a preciser",
+           "you": false,
+           "ph": true,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "p25",
+         "name": "Zakaria",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "sans enfant",
+         "you": false,
+         "ph": false,
+         "children": []
+        }
+       ],
+       "spouseBox": {
+        "id": "p1",
+        "name": "Aicha El Azizi",
+        "birth": "",
+        "place": "",
+        "note": "Parents : Abdsalam El Azizi (pere) & Zohra Ben Sliman (mere, fille de Fatna). Freres/soeurs : Mohamed, El Houssain El Azizi. Demi-freres : Abdelkader, Hssen, Mohammed El Azizi.",
+        "isSpouse": true
+       }
       },
       {
-       "id": "p3",
-       "name": "Mariam",
+       "id": "p39",
+       "name": "Ali",
        "birth": "",
        "place": "",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
-       "children": []
-      },
-      {
-       "id": "p4",
-       "name": "Taha",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
-       "children": []
-      }
-     ]
-    },
-    {
-     "id": "p9",
-     "name": "Rachid",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": [
-      {
-       "id": "p8",
-       "name": "Hamza",
-       "birth": "",
-       "place": "",
-       "spouse": "",
+       "spouse": "Mina Merroune (1) / Khadija Zekari (2)",
        "note": "",
        "you": false,
        "ph": false,
        "children": [
         {
-         "id": "p6",
-         "name": "Mehdi",
+         "id": "p27",
+         "name": "Mohamed",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Mina",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p28",
+         "name": "Fatima",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Mina",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p29",
+         "name": "Abdslam",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Mina",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p30",
+         "name": "El Ayachi",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Mina",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p33",
+         "name": "Amina",
+         "birth": "",
+         "place": "",
+         "spouse": "Mohamed Bettioui",
+         "note": "mere : Khadija Z.",
+         "you": false,
+         "ph": false,
+         "children": [
+          {
+           "id": "p32",
+           "name": "Hanane",
+           "birth": "",
+           "place": "",
+           "spouse": "Ali",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": [
+            {
+             "id": "p31",
+             "name": "Lina",
+             "birth": "",
+             "place": "",
+             "spouse": "",
+             "note": "",
+             "you": false,
+             "ph": false,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "p34",
+         "name": "Malika",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Khadija Z.",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p35",
+         "name": "Moustapha",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Khadija Z.",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p36",
+         "name": "Abdelaziz",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Khadija Z.",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p37",
+         "name": "Naima",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Khadija Z.",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p38",
+         "name": "Badia",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Khadija Z.",
+         "you": false,
+         "ph": false,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "p46",
+       "name": "Abdslam",
+       "birth": "",
+       "place": "",
+       "spouse": "Fatima El Amrani (1) / Fatna El Hajraoui (2)",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": [
+        {
+         "id": "p40",
+         "name": "Fatima",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Fatima El Amrani",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p41",
+         "name": "Moustapha",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Fatna",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p42",
+         "name": "Amine",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Fatna",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p43",
+         "name": "Badia",
+         "birth": "23/12/1962",
+         "place": "",
+         "spouse": "",
+         "note": "Fille de Fatna. = ma mere, ep. Hassan (cousins). Voir branche Hassan.",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p44",
+         "name": "Aziza",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Fatna",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p45",
+         "name": "Mohammed",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "mere : Fatna",
+         "you": false,
+         "ph": false,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "p51",
+       "name": "Fatima",
+       "birth": "",
+       "place": "",
+       "spouse": "Abderahman Meroune",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": [
+        {
+         "id": "p47",
+         "name": "Khadija",
          "birth": "",
          "place": "",
          "spouse": "",
@@ -199,8 +669,8 @@ const DEFAULT_DATA = {
          "children": []
         },
         {
-         "id": "p7",
-         "name": "Amina",
+         "id": "p48",
+         "name": "Sou3diya",
          "birth": "",
          "place": "",
          "spouse": "",
@@ -208,274 +678,144 @@ const DEFAULT_DATA = {
          "you": false,
          "ph": false,
          "children": []
+        },
+        {
+         "id": "p49",
+         "name": "Abdslam",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "1/2 - mere : Safia",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p50",
+         "name": "Mohamed",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "1/2 - mere : Safia",
+         "you": false,
+         "ph": false,
+         "children": []
         }
        ]
-      }
-     ]
-    },
-    {
-     "id": "p13",
-     "name": "Hassan",
-     "birth": "24/02/1957",
-     "place": "Asilah",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": [
-      {
-       "id": "p11",
-       "name": "Salma",
-       "birth": "13/06/1990",
-       "place": "Tanger",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
-       "children": []
       },
       {
-       "id": "p12",
-       "name": "Zaid",
-       "birth": "27/10/2002",
-       "place": "Tanger",
-       "spouse": "",
-       "note": "",
-       "you": true,
-       "ph": false,
-       "children": []
-      }
-     ],
-     "spouseBox": {
-      "id": "p10",
-      "name": "Badia",
-      "birth": "23/12/1962",
-      "place": "Bni Gourffet",
-      "note": "Fille d'Abdslam (frere de Hachmi) : Hassan et Badia sont cousins germains.",
-      "isSpouse": true
-     }
-    },
-    {
-     "id": "p17",
-     "name": "Said",
-     "birth": "01/05/1959",
-     "place": "Ksar El Kbir",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": [
-      {
-       "id": "p14",
-       "name": "Jad",
+       "id": "p62",
+       "name": "Mohamed",
        "birth": "",
        "place": "",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
-       "children": []
-      },
-      {
-       "id": "p15",
-       "name": "Zineb",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
-       "children": []
-      },
-      {
-       "id": "p16",
-       "name": "Sofia",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
-       "children": []
-      }
-     ]
-    },
-    {
-     "id": "p18",
-     "name": "Khadija",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "sans union",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p24",
-     "name": "Abderahman",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "2 unions",
-     "you": false,
-     "ph": false,
-     "children": [
-      {
-       "id": "p19",
-       "name": "Kevin",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "mere : Belgique",
-       "you": false,
-       "ph": false,
-       "children": []
-      },
-      {
-       "id": "p20",
-       "name": "Jordan",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "mere : Belgique",
-       "you": false,
-       "ph": false,
-       "children": []
-      },
-      {
-       "id": "p21",
-       "name": "Hachim",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "mere : Maroc",
-       "you": false,
-       "ph": false,
-       "children": []
-      },
-      {
-       "id": "p22",
-       "name": "Balkis",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "mere : Maroc",
-       "you": false,
-       "ph": false,
-       "children": []
-      },
-      {
-       "id": "p23",
-       "name": "5e enfant ?",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "a preciser",
-       "you": false,
-       "ph": true,
-       "children": []
-      }
-     ]
-    },
-    {
-     "id": "p25",
-     "name": "Zakaria",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "sans enfant",
-     "you": false,
-     "ph": false,
-     "children": []
-    }
-   ],
-   "spouseBox": {
-    "id": "p1",
-    "name": "Aicha El Azizi",
-    "birth": "",
-    "place": "",
-    "note": "Parents : Abdsalam El Azizi (pere) & Zohra Ben Sliman (mere, fille de Fatna). Freres/soeurs : Mohamed, El Houssain El Azizi. Demi-freres : Abdelkader, Hssen, Mohammed El Azizi.",
-    "isSpouse": true
-   }
-  },
-  {
-   "id": "p39",
-   "name": "Ali",
-   "birth": "",
-   "place": "",
-   "spouse": "Mina Merroune (1) / Khadija Zekari (2)",
-   "note": "",
-   "you": false,
-   "ph": false,
-   "children": [
-    {
-     "id": "p27",
-     "name": "Mohamed",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Mina",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p28",
-     "name": "Fatima",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Mina",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p29",
-     "name": "Abdslam",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Mina",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p30",
-     "name": "El Ayachi",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Mina",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p33",
-     "name": "Amina",
-     "birth": "",
-     "place": "",
-     "spouse": "Mohamed Bettioui",
-     "note": "mere : Khadija Z.",
-     "you": false,
-     "ph": false,
-     "children": [
-      {
-       "id": "p32",
-       "name": "Hanane",
-       "birth": "",
-       "place": "",
-       "spouse": "Ali",
+       "spouse": "Zohra (Chikh Tekal)",
        "note": "",
        "you": false,
        "ph": false,
        "children": [
         {
-         "id": "p31",
-         "name": "Lina",
+         "id": "p52",
+         "name": "Mohammed",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p53",
+         "name": "Arbi",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p54",
+         "name": "Aicha",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p59",
+         "name": "Amina",
+         "birth": "",
+         "place": "",
+         "spouse": "El Habti Abdslam",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": [
+          {
+           "id": "p55",
+           "name": "Mohammed",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p56",
+           "name": "Bouchera",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p57",
+           "name": "Hajar",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p58",
+           "name": "Fatima Zohra",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "p60",
+         "name": "Ahmed",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p61",
+         "name": "Abdelaziz",
          "birth": "",
          "place": "",
          "spouse": "",
@@ -485,733 +825,440 @@ const DEFAULT_DATA = {
          "children": []
         }
        ]
-      }
-     ]
-    },
-    {
-     "id": "p34",
-     "name": "Malika",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Khadija Z.",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p35",
-     "name": "Moustapha",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Khadija Z.",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p36",
-     "name": "Abdelaziz",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Khadija Z.",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p37",
-     "name": "Naima",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Khadija Z.",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p38",
-     "name": "Badia",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Khadija Z.",
-     "you": false,
-     "ph": false,
-     "children": []
-    }
-   ]
-  },
-  {
-   "id": "p46",
-   "name": "Abdslam",
-   "birth": "",
-   "place": "",
-   "spouse": "Fatima El Amrani (1) / Fatna El Hajraoui (2)",
-   "note": "",
-   "you": false,
-   "ph": false,
-   "children": [
-    {
-     "id": "p40",
-     "name": "Fatima",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Fatima El Amrani",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p41",
-     "name": "Moustapha",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Fatna",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p42",
-     "name": "Amine",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Fatna",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p43",
-     "name": "Badia",
-     "birth": "23/12/1962",
-     "place": "",
-     "spouse": "",
-     "note": "Fille de Fatna. = ma mere, ep. Hassan (cousins). Voir branche Hassan.",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p44",
-     "name": "Aziza",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Fatna",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p45",
-     "name": "Mohammed",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "mere : Fatna",
-     "you": false,
-     "ph": false,
-     "children": []
-    }
-   ]
-  },
-  {
-   "id": "p51",
-   "name": "Fatima",
-   "birth": "",
-   "place": "",
-   "spouse": "Abderahman Meroune",
-   "note": "",
-   "you": false,
-   "ph": false,
-   "children": [
-    {
-     "id": "p47",
-     "name": "Khadija",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p48",
-     "name": "Sou3diya",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p49",
-     "name": "Abdslam",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "1/2 - mere : Safia",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p50",
-     "name": "Mohamed",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "1/2 - mere : Safia",
-     "you": false,
-     "ph": false,
-     "children": []
-    }
-   ]
-  },
-  {
-   "id": "p62",
-   "name": "Mohamed",
-   "birth": "",
-   "place": "",
-   "spouse": "Zohra (Chikh Tekal)",
-   "note": "",
-   "you": false,
-   "ph": false,
-   "children": [
-    {
-     "id": "p52",
-     "name": "Mohammed",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p53",
-     "name": "Arbi",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p54",
-     "name": "Aicha",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p59",
-     "name": "Amina",
-     "birth": "",
-     "place": "",
-     "spouse": "El Habti Abdslam",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": [
+      },
       {
-       "id": "p55",
-       "name": "Mohammed",
+       "id": "p74",
+       "name": "Rahma",
+       "birth": "",
+       "place": "",
+       "spouse": "Mfedal El Mzouri",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": [
+        {
+         "id": "p63",
+         "name": "Zohra",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p64",
+         "name": "Sou3diya",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p69",
+         "name": "Safiya",
+         "birth": "",
+         "place": "",
+         "spouse": "Ali Sabibi",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": [
+          {
+           "id": "p65",
+           "name": "Houda",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p66",
+           "name": "Narjis",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p67",
+           "name": "Farah",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p68",
+           "name": "Mohamed Amine",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "p70",
+         "name": "Mohamed",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p71",
+         "name": "Amine",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p72",
+         "name": "Jamal",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p73",
+         "name": "Rachid",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "p82",
+       "name": "Aicha",
+       "birth": "",
+       "place": "",
+       "spouse": "Mohamed El Azizi",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": [
+        {
+         "id": "p79",
+         "name": "Safiya",
+         "birth": "",
+         "place": "",
+         "spouse": "Mohamed El Azizi",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": [
+          {
+           "id": "p75",
+           "name": "Mohamed",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p76",
+           "name": "Nawfal",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p77",
+           "name": "Abdslam",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          },
+          {
+           "id": "p78",
+           "name": "Amine",
+           "birth": "",
+           "place": "",
+           "spouse": "",
+           "note": "",
+           "you": false,
+           "ph": false,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "p80",
+         "name": "Rahma",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p81",
+         "name": "Fatima",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "sguira",
+         "you": false,
+         "ph": false,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "p91",
+       "name": "Menana",
+       "birth": "",
+       "place": "",
+       "spouse": "Ali El Harak",
+       "note": "",
+       "you": false,
+       "ph": false,
+       "children": [
+        {
+         "id": "p83",
+         "name": "Mohamed",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p84",
+         "name": "Zohra",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p85",
+         "name": "Abdslam",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p86",
+         "name": "Hassan",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p87",
+         "name": "Mokhtar",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p88",
+         "name": "Malika",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p89",
+         "name": "Abdel Hadi",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        },
+        {
+         "id": "p90",
+         "name": "Aicha",
+         "birth": "",
+         "place": "",
+         "spouse": "",
+         "note": "",
+         "you": false,
+         "ph": false,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "p92",
+       "name": "Zohra",
        "birth": "",
        "place": "",
        "spouse": "",
-       "note": "",
+       "note": "details inconnus",
        "you": false,
        "ph": false,
        "children": []
       },
       {
-       "id": "p56",
-       "name": "Bouchera",
+       "id": "p93",
+       "name": "?",
        "birth": "",
        "place": "",
        "spouse": "",
-       "note": "",
+       "note": "frere/soeur a preciser",
        "you": false,
-       "ph": false,
+       "ph": true,
        "children": []
       },
       {
-       "id": "p57",
-       "name": "Hajar",
+       "id": "p94",
+       "name": "?",
        "birth": "",
        "place": "",
        "spouse": "",
-       "note": "",
+       "note": "frere/soeur a preciser",
        "you": false,
-       "ph": false,
+       "ph": true,
        "children": []
       },
       {
-       "id": "p58",
-       "name": "Fatima Zohra",
+       "id": "p95",
+       "name": "?",
        "birth": "",
        "place": "",
        "spouse": "",
-       "note": "",
+       "note": "frere/soeur a preciser",
        "you": false,
-       "ph": false,
-       "children": []
-      }
-     ]
-    },
-    {
-     "id": "p60",
-     "name": "Ahmed",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p61",
-     "name": "Abdelaziz",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    }
-   ]
-  },
-  {
-   "id": "p74",
-   "name": "Rahma",
-   "birth": "",
-   "place": "",
-   "spouse": "Mfedal El Mzouri",
-   "note": "",
-   "you": false,
-   "ph": false,
-   "children": [
-    {
-     "id": "p63",
-     "name": "Zohra",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p64",
-     "name": "Sou3diya",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p69",
-     "name": "Safiya",
-     "birth": "",
-     "place": "",
-     "spouse": "Ali Sabibi",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": [
-      {
-       "id": "p65",
-       "name": "Houda",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
+       "ph": true,
        "children": []
       },
       {
-       "id": "p66",
-       "name": "Narjis",
+       "id": "p96",
+       "name": "?",
        "birth": "",
        "place": "",
        "spouse": "",
-       "note": "",
+       "note": "frere/soeur a preciser",
        "you": false,
-       "ph": false,
+       "ph": true,
        "children": []
       },
       {
-       "id": "p67",
-       "name": "Farah",
+       "id": "p97",
+       "name": "?",
        "birth": "",
        "place": "",
        "spouse": "",
-       "note": "",
+       "note": "frere/soeur a preciser",
        "you": false,
-       "ph": false,
+       "ph": true,
        "children": []
       },
       {
-       "id": "p68",
-       "name": "Mohamed Amine",
+       "id": "p98",
+       "name": "?",
        "birth": "",
        "place": "",
        "spouse": "",
-       "note": "",
+       "note": "frere/soeur a preciser",
        "you": false,
-       "ph": false,
-       "children": []
-      }
-     ]
-    },
-    {
-     "id": "p70",
-     "name": "Mohamed",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p71",
-     "name": "Amine",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p72",
-     "name": "Jamal",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p73",
-     "name": "Rachid",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    }
-   ]
-  },
-  {
-   "id": "p82",
-   "name": "Aicha",
-   "birth": "",
-   "place": "",
-   "spouse": "Mohamed El Azizi",
-   "note": "",
-   "you": false,
-   "ph": false,
-   "children": [
-    {
-     "id": "p79",
-     "name": "Safiya",
-     "birth": "",
-     "place": "",
-     "spouse": "Mohamed El Azizi",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": [
-      {
-       "id": "p75",
-       "name": "Mohamed",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
-       "children": []
-      },
-      {
-       "id": "p76",
-       "name": "Nawfal",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
-       "children": []
-      },
-      {
-       "id": "p77",
-       "name": "Abdslam",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
-       "children": []
-      },
-      {
-       "id": "p78",
-       "name": "Amine",
-       "birth": "",
-       "place": "",
-       "spouse": "",
-       "note": "",
-       "you": false,
-       "ph": false,
+       "ph": true,
        "children": []
       }
-     ]
+     ],
+     "spouseBox": {
+      "id": "p99",
+      "name": "Rahma El Kaissi",
+      "birth": "",
+      "place": "",
+      "note": "Mere de Hachmi. Soeurs : Sou3diya El Kaissi, Fatna El Kaissi. + 1 frere (nom inconnu). Une de ses soeurs a epouse le frere de Mohammed.",
+      "isSpouse": true
+     }
     },
     {
-     "id": "p80",
-     "name": "Rahma",
+     "id": "p102",
+     "name": "Frere de Mohammed",
      "birth": "",
      "place": "",
      "spouse": "",
-     "note": "",
+     "note": "frere de Mohammed b. Ali (nom a preciser)",
      "you": false,
      "ph": false,
-     "children": []
-    },
-    {
-     "id": "p81",
-     "name": "Fatima",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "sguira",
-     "you": false,
-     "ph": false,
-     "children": []
+     "children": [],
+     "spouseBox": {
+      "id": "p101",
+      "name": "Soeur de Rahma El Kaissi",
+      "birth": "",
+      "place": "",
+      "note": "Sou3diya ou Fatna El Kaissi (a preciser)",
+      "isSpouse": true
+     }
     }
    ]
-  },
-  {
-   "id": "p91",
-   "name": "Menana",
-   "birth": "",
-   "place": "",
-   "spouse": "Ali El Harak",
-   "note": "",
-   "you": false,
-   "ph": false,
-   "children": [
-    {
-     "id": "p83",
-     "name": "Mohamed",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p84",
-     "name": "Zohra",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p85",
-     "name": "Abdslam",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p86",
-     "name": "Hassan",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p87",
-     "name": "Mokhtar",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p88",
-     "name": "Malika",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p89",
-     "name": "Abdel Hadi",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    },
-    {
-     "id": "p90",
-     "name": "Aicha",
-     "birth": "",
-     "place": "",
-     "spouse": "",
-     "note": "",
-     "you": false,
-     "ph": false,
-     "children": []
-    }
-   ]
-  },
-  {
-   "id": "p92",
-   "name": "Zohra",
-   "birth": "",
-   "place": "",
-   "spouse": "",
-   "note": "details inconnus",
-   "you": false,
-   "ph": false,
-   "children": []
-  },
-  {
-   "id": "p93",
-   "name": "?",
-   "birth": "",
-   "place": "",
-   "spouse": "",
-   "note": "frere/soeur a preciser",
-   "you": false,
-   "ph": true,
-   "children": []
-  },
-  {
-   "id": "p94",
-   "name": "?",
-   "birth": "",
-   "place": "",
-   "spouse": "",
-   "note": "frere/soeur a preciser",
-   "you": false,
-   "ph": true,
-   "children": []
-  },
-  {
-   "id": "p95",
-   "name": "?",
-   "birth": "",
-   "place": "",
-   "spouse": "",
-   "note": "frere/soeur a preciser",
-   "you": false,
-   "ph": true,
-   "children": []
-  },
-  {
-   "id": "p96",
-   "name": "?",
-   "birth": "",
-   "place": "",
-   "spouse": "",
-   "note": "frere/soeur a preciser",
-   "you": false,
-   "ph": true,
-   "children": []
-  },
-  {
-   "id": "p97",
-   "name": "?",
-   "birth": "",
-   "place": "",
-   "spouse": "",
-   "note": "frere/soeur a preciser",
-   "you": false,
-   "ph": true,
-   "children": []
-  },
-  {
-   "id": "p98",
-   "name": "?",
-   "birth": "",
-   "place": "",
-   "spouse": "",
-   "note": "frere/soeur a preciser",
-   "you": false,
-   "ph": true,
-   "children": []
   }
- ],
- "spouseBox": {
-  "id": "p99",
-  "name": "Rahma El Kaissi",
-  "birth": "",
-  "place": "",
-  "note": "Mere de Hachmi. Soeurs : Sou3diya El Kaissi, Fatna El Kaissi. + 1 frere (nom inconnu).",
-  "isSpouse": true
- }
+ ]
 };
 const KEY='elamrani_tree_v1';
 let data = loadData();
@@ -1244,7 +1291,22 @@ async function syncInit(){ if(!syncOn()){ setSync('off'); return; } setSync('wai
   catch(e){ setSync('err'); }
   setInterval(refresh, 15000); }
 
-const NODE_W=152, SB_W=142, GAPC=10, HGAP=18, ROW=126, NODE_H=84, MARGIN=44, TOPOFF=28;
+/* ---------- photos (imgbb) ---------- */
+const IMG={ key:"79b95fcdb13db816f7c175d3b615ff81" };
+function imgOn(){ return IMG.key && IMG.key.indexOf("__")<0; }
+function toB64(file){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(",")[1]); fr.onerror=rej; fr.readAsDataURL(file); }); }
+async function uploadPhoto(file){ const b64=await toB64(file); const fd=new FormData(); fd.append("image",b64);
+  const r=await fetch("https://api.imgbb.com/1/upload?key="+IMG.key,{method:"POST",body:fd});
+  const j=await r.json(); if(!j||!j.success) throw 0; return (j.data.display_url||j.data.url); }
+function choosePhoto(id){ if(!imgOn()){ toast("Photos pas encore activees"); return; }
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
+  inp.onchange=async()=>{ const f=inp.files&&inp.files[0]; if(!f)return; toast('📤 Envoi de la photo...');
+    try{ const url=await uploadPhoto(f); await applyAndSync(()=>{ const x=findById(id); if(x) x.node.photo=url; }); toast('✅ Photo ajoutee'); openDetail(id); }
+    catch(e){ toast("⚠️ Echec de l'envoi"); } };
+  inp.click(); }
+function removePhoto(id){ applyAndSync(()=>{ const x=findById(id); if(x) delete x.node.photo; }).then(()=>{ toast('Photo retiree'); openDetail(id); }); }
+
+const NODE_W=152, SB_W=142, GAPC=10, HGAP=18, ROW=162, NODE_H=114, MARGIN=44, TOPOFF=28;
 const NAMES=['Aïeux','Génération 1','Génération 2','Génération 3','Génération 4','Génération 5','Génération 6'];
 
 function unitW(n){ return n.spouseBox ? NODE_W+GAPC+SB_W : NODE_W; }
@@ -1298,9 +1360,13 @@ function buildLines(){
   svg.innerHTML=parts.join('');
 }
 function esc(s){ return (s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+function avatarHTML(n){ if(n.ph) return '';
+  if(n.photo) return '<img class="av" src="'+esc(n.photo)+'" alt="" loading="lazy">';
+  const ini=(((n.name||'?').trim()[0])||'?').toUpperCase(); return '<div class="av ini">'+esc(ini)+'</div>'; }
 function cardHTML(n,isSb){
   let cls='card '+(isSb?'spouse ':('g'+Math.min(n._depth,6)+' '))+(n.you?'you ':'')+(n.ph?'ph ':'');
   let h='<div class="'+cls+'" data-id="'+n.id+'" style="left:'+n._x+'px;top:'+(TOPOFF+n._y)+'px;width:'+n._w+'px">';
+  h+=avatarHTML(n);
   h+='<div class="nm">'+esc(n.name)+'</div>';
   let meta=''; if(n.birth) meta='✶ '+esc(n.birth); if(n.place) meta+=(meta?' · ':'')+esc(n.place);
   if(meta) h+='<div class="meta">'+meta+'</div>';
@@ -1363,11 +1429,14 @@ function openDetail(id){ const f=findById(id); if(!f)return; const n=f.node;
   let h='<h3>'+esc(n.name)+'</h3>';
   const rel=NAMES[Math.min(n._depth,6)]+(f.isSb?' · conjoint(e)':'');
   h+='<div class="sub">'+rel+'</div>';
+  if(n.photo) h+='<div style="text-align:center;margin:8px 0"><img src="'+esc(n.photo)+'" style="width:130px;height:130px;border-radius:14px;object-fit:cover"></div>';
   if(n.birth) h+='<div class="detail-row"><b>Naissance :</b> '+esc(n.birth)+'</div>';
   if(n.place) h+='<div class="detail-row"><b>Lieu :</b> '+esc(n.place)+'</div>';
   if(n.spouse) h+='<div class="detail-row"><b>Conjoint(e) :</b> '+esc(n.spouse)+'</div>';
   if(n.note) h+='<div class="detail-row"><b>Notes :</b> '+esc(n.note)+'</div>';
   h+='<div class="actions">';
+  if(!n.ph){ h+='<button class="btn blue" onclick="choosePhoto(\''+id+'\')">📷 '+(n.photo?'Changer photo':'Ajouter photo')+'</button>';
+    if(n.photo) h+='<button class="btn grey" onclick="removePhoto(\''+id+'\')">Retirer photo</button>'; }
   if(!f.isSb){ h+='<button class="btn green" onclick="formAddChild(\''+id+'\')">+ Enfant</button>';
     if(!n.spouseBox) h+='<button class="btn blue" onclick="formAddSpouse(\''+id+'\')">+ Conjoint(e)</button>'; }
   h+='<button class="btn grey" onclick="formEdit(\''+id+'\')">✎ Modifier</button>';
