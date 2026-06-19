@@ -80,13 +80,14 @@ header .ttl small{display:block;font-weight:400;font-size:10px;opacity:.8;font-f
 <div id="app">
   <header>
     <div class="ttl">Arbre genealogique — Famille El Amrani<small id="count"></small></div>
+    <span id="sync" style="background:rgba(255,255,255,.16);padding:5px 10px;border-radius:14px;font-size:12px;white-space:nowrap">⏳</span>
     <button class="btn ghost" id="bSearch">🔍 Chercher</button>
     <button class="btn ghost" id="bFit">🌳 Tout voir</button>
-    <button class="btn gold" id="bExport">📤 Envoyer mes ajouts</button>
     <button class="btn ghost" id="bImport">📥 Importer</button>
+    <button class="btn ghost" id="bExport">💾 Sauvegarde</button>
   </header>
   <div id="help">
-    <span>👋 <b>Touche une personne</b> pour voir/modifier ses infos. <b>« + »</b> en bas pour ajouter quelqu'un. Quand tu as fini, <b>« Envoyer mes ajouts »</b> et renvoie le fichier à Zaid.</span>
+    <span>👋 <b>Touche une personne</b> pour voir/modifier ses infos. <b>« + »</b> en bas pour ajouter quelqu'un. Tout est <b>sauvegardé automatiquement</b> et visible par toute la famille.</span>
     <span class="x" id="helpX">✕</span>
   </div>
   <div id="viewport">
@@ -1218,6 +1219,31 @@ function loadData(){ try{const s=localStorage.getItem(KEY); if(s) return JSON.pa
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function save(){ try{localStorage.setItem(KEY, JSON.stringify(data));}catch(e){} }
 
+/* ---------- synchronisation partagee (jsonbin) ---------- */
+const SYNC={ binId:"6a35688af5f4af5e290ffdc8", key:"$2a$10$Uu1rjORHSHBhOoO3Co2lluGD4wT23g6og2R.YnmMkFYTBVahDYdeu" };
+const API="https://api.jsonbin.io/v3/b/";
+function syncOn(){ return SYNC.binId && SYNC.binId.indexOf("__")<0; }
+function setSync(s){ const el=document.getElementById('sync'); if(!el)return;
+  el.textContent={wait:"⏳ ...",ok:"🟢 synchronise",save:"💾 ...",off:"📵 local",err:"⚠️ hors ligne"}[s]||s; }
+function valid(d){ return d && d.id && (d.children||d.name); }
+async function pull(){ const r=await fetch(API+SYNC.binId+"/latest",{headers:{"X-Master-Key":SYNC.key,"X-Bin-Meta":"false"}});
+  if(!r.ok) throw 0; return await r.json(); }
+let pushing=false,pendingPush=false;
+async function push(){ if(!syncOn())return; if(pushing){pendingPush=true;return;} pushing=true; setSync('save');
+  try{ await fetch(API+SYNC.binId,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":SYNC.key,"X-Bin-Versioning":"false"},body:JSON.stringify(data)}); setSync('ok'); }
+  catch(e){ setSync('err'); }
+  finally{ pushing=false; if(pendingPush){ pendingPush=false; push(); } } }
+async function applyAndSync(mut){
+  if(syncOn()){ try{ const latest=await pull(); if(valid(latest)) data=latest; }catch(e){} }
+  mut(); relayout(); render(); save(); push(); }
+let formOpen=false;
+async function refresh(){ if(!syncOn()||formOpen||pushing) return;
+  try{ const latest=await pull(); if(valid(latest)&&JSON.stringify(latest)!==JSON.stringify(data)){ const v={...view}; data=latest; relayout(); render(); view=v; applyView(); } setSync('ok'); }catch(e){} }
+async function syncInit(){ if(!syncOn()){ setSync('off'); return; } setSync('wait');
+  try{ const latest=await pull(); if(valid(latest)){ data=latest; relayout(); render(); } else { await push(); } setSync('ok'); }
+  catch(e){ setSync('err'); }
+  setInterval(refresh, 15000); }
+
 const NODE_W=152, SB_W=142, GAPC=10, HGAP=18, ROW=126, NODE_H=84, MARGIN=44, TOPOFF=28;
 const NAMES=['Aïeux','Génération 1','Génération 2','Génération 3','Génération 4','Génération 5','Génération 6'];
 
@@ -1327,8 +1353,8 @@ document.getElementById('bFit').onclick=fitAll;
 
 /* ---------- sheet / detail / forms ---------- */
 const sheet=document.getElementById('sheet'),backdrop=document.getElementById('backdrop');
-function openSheet(html){ sheet.innerHTML='<button class="close" onclick="closeSheet()">✕</button>'+html; sheet.classList.add('on'); backdrop.classList.add('on'); }
-function closeSheet(){ sheet.classList.remove('on'); backdrop.classList.remove('on'); }
+function openSheet(html){ formOpen=true; sheet.innerHTML='<button class="close" onclick="closeSheet()">✕</button>'+html; sheet.classList.add('on'); backdrop.classList.add('on'); }
+function closeSheet(){ formOpen=false; sheet.classList.remove('on'); backdrop.classList.remove('on'); }
 backdrop.onclick=closeSheet;
 function flash(id){ const el=nodesEl.querySelector('.card[data-id="'+id+'"]'); if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1300);} }
 function toast(t){ const x=document.getElementById('toast'); x.textContent=t; x.classList.add('on'); setTimeout(()=>x.classList.remove('on'),2200); }
@@ -1367,8 +1393,10 @@ function getF(){ return {name:val('f_name'),birth:val('f_birth'),place:val('f_pl
 function val(id){ const e=document.getElementById(id); return e?e.value.trim():''; }
 function newId(){ return 'u'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36); }
 function doAddChild(pid){ const f=getF(); if(!f.name){toast('Le nom est obligatoire');return;}
-  const p=findById(pid).node; p.children=p.children||[]; const nn={id:newId(),name:f.name,birth:f.birth,place:f.place,spouse:f.spouse,note:f.note,children:[]};
-  p.children.push(nn); commit(); closeSheet(); toast('✅ '+f.name+' ajouté(e)'); setTimeout(()=>{const x=findById(nn.id);if(x){centerOn(x.node);flash(nn.id);}},60); }
+  const nn={id:newId(),name:f.name,birth:f.birth,place:f.place,spouse:f.spouse,note:f.note,children:[]};
+  closeSheet();
+  applyAndSync(()=>{ const p=findById(pid).node; if(p){ p.children=p.children||[]; p.children.push(nn); } })
+    .then(()=>{ toast('✅ '+f.name+' ajoute(e)'); const x=findById(nn.id); if(x){centerOn(x.node);flash(nn.id);} }); }
 
 function formAddSpouse(id){ const n=findById(id).node;
   openSheet('<h3>Définir le conjoint(e)</h3><div class="sub">de '+esc(n.name)+'</div>'
@@ -1379,8 +1407,9 @@ function formAddSpouse(id){ const n=findById(id).node;
   setTimeout(()=>document.getElementById('s_name').focus(),200);
 }
 function doAddSpouse(id){ const nm=val('s_name'); if(!nm){toast('Le nom est obligatoire');return;}
-  const n=findById(id).node; n.spouseBox={id:newId(),name:nm,birth:val('s_birth'),place:val('s_place'),note:val('s_note'),isSpouse:true};
-  commit(); closeSheet(); toast('✅ Conjoint(e) ajouté(e)'); }
+  const sb={id:newId(),name:nm,birth:val('s_birth'),place:val('s_place'),note:val('s_note'),isSpouse:true};
+  closeSheet();
+  applyAndSync(()=>{ const n=findById(id).node; if(n) n.spouseBox=sb; }).then(()=>toast('✅ Conjoint(e) ajoute(e)')); }
 
 function formEdit(id){ const n=findById(id).node;
   openSheet('<h3>Modifier</h3>'
@@ -1390,17 +1419,18 @@ function formEdit(id){ const n=findById(id).node;
    +'<div class="actions"><button class="btn dark" onclick="doEdit(\''+id+'\')">Enregistrer</button>'
    +'<button class="btn grey" onclick="closeSheet()">Annuler</button></div>');
 }
-function doEdit(id){ const n=findById(id).node; const nm=val('e_name'); if(!nm){toast('Le nom est obligatoire');return;}
-  n.name=nm; n.birth=val('e_birth'); n.place=val('e_place'); if(!n.isSpouse) n.spouse=val('e_spouse'); n.note=val('e_note');
-  commit(); closeSheet(); toast('✅ Modifié'); }
+function doEdit(id){ const nm=val('e_name'); if(!nm){toast('Le nom est obligatoire');return;}
+  const v={name:nm,birth:val('e_birth'),place:val('e_place'),spouse:val('e_spouse'),note:val('e_note')};
+  closeSheet();
+  applyAndSync(()=>{ const n=findById(id).node; if(n){ n.name=v.name; n.birth=v.birth; n.place=v.place; if(!n.isSpouse) n.spouse=v.spouse; n.note=v.note; } }).then(()=>toast('✅ Modifie')); }
 
 function askDelete(id){ const n=findById(id).node;
   openSheet('<h3>Supprimer ?</h3><div class="sub">'+esc(n.name)+(n.children&&n.children.length?' et ses '+n.children.length+' descendant(s) directs':'')+'</div>'
    +'<div class="actions"><button class="btn red" onclick="doDelete(\''+id+'\')">Oui, supprimer</button>'
    +'<button class="btn grey" onclick="closeSheet()">Annuler</button></div>'); }
-function doDelete(id){ const f=findById(id); if(!f||!f.parent){toast('Impossible');return;}
-  if(f.isSb){ delete f.parent.spouseBox; } else { f.parent.children=f.parent.children.filter(c=>c.id!==id); }
-  commit(); closeSheet(); toast('Supprimé'); }
+function doDelete(id){ const chk=findById(id); if(!chk||!chk.parent){toast('Impossible');return;}
+  closeSheet();
+  applyAndSync(()=>{ const f=findById(id); if(f&&f.parent){ if(f.isSb){ delete f.parent.spouseBox; } else { f.parent.children=f.parent.children.filter(c=>c.id!==id); } } }).then(()=>toast('Supprime')); }
 
 /* ---------- global add (pick relation) ---------- */
 document.getElementById('bAdd').onclick=()=>{ openSearch('add'); };
@@ -1420,8 +1450,8 @@ function pick(id,mode){ if(mode==='find'){ const x=findById(id); closeSheet(); c
 /* ---------- export / import ---------- */
 document.getElementById('bExport').onclick=()=>{
   const json=JSON.stringify(data);
-  openSheet('<h3>📤 Envoyer mes ajouts</h3>'
-   +'<div class="sub">1) Télécharge le fichier  2) renvoie-le à Zaid sur WhatsApp. Il le transmet et l\'arbre officiel est mis à jour.</div>'
+  openSheet('<h3>💾 Sauvegarde</h3>'
+   +'<div class="sub">Tes ajouts sont déjà enregistrés en ligne pour toute la famille. Ceci sert juste à garder une copie de secours.</div>'
    +'<div class="actions"><button class="btn green" id="dl">⬇️ Télécharger le fichier</button>'
    +'<button class="btn blue" id="cp">📋 Copier le texte</button></div>'
    +area('Ou copie/colle ce texte :','exp',json)
@@ -1439,7 +1469,7 @@ document.getElementById('bImport').onclick=()=>{
    +'<button class="btn grey" onclick="closeSheet()">Annuler</button></div>'
    +'<div class="hint">⚠️ Cela remplace l\'arbre affiché par la version importée.</div>');
   document.getElementById('imf').onchange=e=>{ const fr=new FileReader(); fr.onload=()=>{document.getElementById('impt').value=fr.result;}; fr.readAsText(e.target.files[0]); };
-  document.getElementById('doimp').onclick=()=>{ try{ const d=JSON.parse(val('impt')); if(!d||!d.id)throw 0; data=d; commit(); closeSheet(); fitAll(); toast('✅ Version chargée'); }catch(e){ toast('Texte invalide'); } };
+  document.getElementById('doimp').onclick=()=>{ try{ const d=JSON.parse(val('impt')); if(!valid(d))throw 0; data=d; relayout(); render(); save(); push(); closeSheet(); fitAll(); toast('✅ Version chargée'); }catch(e){ toast('Texte invalide'); } };
 };
 
 document.getElementById('helpX').onclick=()=>document.getElementById('help').style.display='none';
@@ -1448,6 +1478,7 @@ function commit(){ relayout(); render(); save(); }
 /* init */
 relayout(); render();
 const me=allPersons().find(p=>p.you); if(me){ centerOn(me,1); setTimeout(()=>flash(me.id),300);} else fitAll();
+syncInit();
 </script>
 </body>
 </html>
